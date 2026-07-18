@@ -49,7 +49,7 @@ import { Section, SectionHeading, Card, Pill, Button, Badge, Input } from "@/com
 | `Container` | largeur de lecture centrée | — |
 | `SectionHeading` | sur-titre + titre display | `titleEm`, `marker` |
 | `Eyebrow` | sur-titre mono `// …` | `marker` |
-| `Wordmark` | logo « John Solo » | — |
+| `Wordmark` | logo « Mboko Sound » | — |
 | `Card` | conteneur encadré | `variant` default/solid/outline · `interactive` |
 | `Pill` | lien/CTA mono encadré | `variant` default/gold · `size` default/block |
 | `Button` | bouton principal | `variant` solid/ghost/link · `size` sm/default/lg |

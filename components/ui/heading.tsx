@@ -54,14 +54,14 @@ export function SectionHeading({
   );
 }
 
-/** Logo textuel "John Solo" — un seul endroit pour la marque nominale. */
+/** Logo textuel "Mboko Sound" — un seul endroit pour la marque nominale. */
 export function Wordmark({
   className,
   ...props
 }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <span className={cn("font-display font-black", className)} {...props}>
-      John <em className="italic text-ocre">Solo</em>
+      Mboko <em className="italic text-ocre">Sound</em>
     </span>
   );
 }
