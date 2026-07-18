@@ -16,5 +16,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|images|favicon.ico|api|liens).*)"],
+  matcher: ["/((?!_next|images|favicon.ico|api|liens|design).*)"],
 };

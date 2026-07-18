@@ -2,11 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================================
+   MBOKO SOUND — DESIGN TOKENS
+   Source de vérité unique. Pour modifier l'identité, changez UNIQUEMENT ici.
+   Les couleurs sont exprimées en canaux RGB "R G B" afin que Tailwind puisse
+   appliquer les modificateurs d'opacité (ex. bg-brun/25, text-creme/60).
+   ============================================================================ */
 @layer base {
+  :root {
+    /* — Palette brute (les 7 couleurs de la marque) — */
+    --noir: 13 9 6; /* #0D0906 */
+    --ocre: 200 135 58; /* #C8873A */
+    --or: 212 168 67; /* #D4A843 */
+    --brun: 62 31 10; /* #3E1F0A */
+    --creme: 245 236 215; /* #F5ECD7 */
+    --foret: 45 74 45; /* #2D4A2D */
+    --terra: 160 82 45; /* #A0522D */
+
+    /* — Rôles sémantiques (ce que le code devrait viser) — */
+    --bg: var(--noir); /* fond global */
+    --surface: var(--brun); /* cartes / panneaux */
+    --text: var(--creme); /* texte principal */
+    --accent: var(--ocre); /* accent primaire */
+    --accent-hi: var(--or); /* accent survol / mise en avant */
+    --line: var(--ocre); /* bordures d'accent */
+    --danger: var(--terra); /* erreurs */
+
+    /* — Rythme & mise en page — */
+    --gutter: 5vw; /* marge latérale des sections */
+    --section-y: 7rem; /* respiration verticale des sections */
+    --radius: 0px; /* le langage visuel est anguleux */
+
+    /* — Transitions — */
+    --ease-brand: cubic-bezier(0.21, 0.6, 0.35, 1);
+  }
+
   body {
     @apply bg-noir text-creme font-body antialiased;
   }
   ::selection {
     @apply bg-ocre text-noir;
+  }
+}
+
+/* ============================================================================
+   PRIMITIVES CSS RÉUTILISABLES
+   Atomes purement visuels, sans logique. Consommés par les composants React
+   (composants/ui) ou directement dans le JSX quand un composant serait de trop.
+   ============================================================================ */
+@layer components {
+  /* Sur-titre mono en capitales espacées — le "// label" de la marque */
+  .ds-eyebrow {
+    @apply font-mono text-eyebrow uppercase tracking-eyebrow text-ocre;
+  }
+  /* Libellé mono compact (pills, meta, nav) */
+  .ds-label {
+    @apply font-mono text-label uppercase tracking-label;
+  }
+  /* Titre de section display */
+  .ds-heading {
+    @apply font-display text-display-2 font-black leading-tight;
+  }
+  /* Anneau de focus cohérent */
+  .ds-focus {
+    @apply focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-or;
   }
 }

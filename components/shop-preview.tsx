@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Reveal } from "./reveal";
-import { Badge } from "./ui/badge";
+import { Badge, Pill, Section, SectionHeading } from "./ui";
+import { cardVariants } from "./ui/card";
+import { pillVariants } from "./ui/pill";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { PRODUCTS, LINKS, type ProductCategory } from "@/lib/data";
 
@@ -29,7 +31,7 @@ export function ProductCard({
       <motion.div
         whileHover={{ y: -6 }}
         transition={{ duration: 0.25 }}
-        className="group border border-ocre/20 bg-noir"
+        className={cardVariants({ variant: "solid", className: "group" })}
       >
         <div
           className={`relative flex aspect-square items-center justify-center bg-gradient-to-br ${CATEGORY_TONES[product.category]}`}
@@ -46,7 +48,7 @@ export function ProductCard({
             <h3 className="font-display text-base font-bold leading-snug">
               {product.name[locale]}
             </h3>
-            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-creme/50">
+            <p className="mt-1.5 ds-label tracking-wide text-creme/50">
               {dict.shop.categories[product.category]}
             </p>
           </div>
@@ -54,18 +56,19 @@ export function ProductCard({
         </div>
         <div className="border-t border-ocre/15 p-4">
           {product.status === "preorder" ? (
-            <a
+            <Pill
+              variant="gold"
+              size="block"
               href={`mailto:${LINKS.bookingEmail}?subject=${encodeURIComponent(
                 `Shop — ${product.name[locale]}`
               )}`}
-              className="block w-full border border-or py-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-or transition-colors hover:bg-ocre hover:text-noir"
             >
               {dict.shop.preorder}
-            </a>
+            </Pill>
           ) : (
             <Link
               href={`/${locale}#join`}
-              className="block w-full border border-creme/25 py-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] transition-colors hover:border-or hover:text-or"
+              className={pillVariants({ size: "block" })}
             >
               {dict.shop.notifyMe}
             </Link>
@@ -79,17 +82,15 @@ export function ProductCard({
 export function ShopPreview({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const featured = PRODUCTS.slice(0, 3);
   return (
-    <section className="px-[5vw] py-28">
+    <Section>
       <Reveal>
-        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.35em] text-ocre">
-          // {dict.shop.label}
-        </p>
-        <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-black leading-tight">
-          {dict.shop.title}
-          <br />
-          <em className="italic text-ocre">{dict.shop.titleEm}</em>
-        </h2>
-        <p className="mt-5 max-w-xl italic text-creme/80">{dict.shop.intro}</p>
+        <SectionHeading
+          label={dict.shop.label}
+          title={dict.shop.title}
+          titleEm={dict.shop.titleEm}
+          className="[&_h2]:mb-5"
+        />
+        <p className="max-w-xl italic text-creme/80">{dict.shop.intro}</p>
       </Reveal>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((p, i) => (
@@ -100,12 +101,15 @@ export function ShopPreview({ locale, dict }: { locale: Locale; dict: Dictionary
         <div className="mt-12 text-center">
           <Link
             href={`/${locale}/shop`}
-            className="inline-block border border-ocre px-9 py-4 font-mono text-xs uppercase tracking-[0.22em] text-or transition-all hover:-translate-y-0.5 hover:bg-ocre hover:text-noir"
+            className={pillVariants({
+              variant: "gold",
+              className: "px-9 py-4 transition-all hover:-translate-y-0.5",
+            })}
           >
             {dict.shop.viewAll} →
           </Link>
         </div>
       </Reveal>
-    </section>
+    </Section>
   );
 }

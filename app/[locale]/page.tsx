@@ -18,7 +18,7 @@ export default function Home({ params }: { params: { locale: string } }) {
     <>
       <Hero locale={locale} dict={dict} />
       <Marquee items={dict.marquee} />
-      <MusicSection dict={dict} />
+      <MusicSection locale={locale} dict={dict} />
       <ShopPreview locale={locale} dict={dict} />
       <LiveSection locale={locale} dict={dict} />
       <StorySection dict={dict} />

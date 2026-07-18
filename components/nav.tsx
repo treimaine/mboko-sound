@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { LanguageToggle } from "./language-toggle";
+import { Wordmark } from "./ui/heading";
+import { buttonVariants } from "./ui/button";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/i18n";
 
@@ -36,12 +38,9 @@ export function Nav({ locale, dict }: { locale: string; dict: Dictionary }) {
           : "bg-gradient-to-b from-noir/90 to-transparent"
       )}
     >
-      <nav className="flex items-center justify-between px-[5vw] py-4">
-        <Link
-          href={`/${locale}`}
-          className="font-display text-xl font-black tracking-tight"
-        >
-          John <em className="italic text-ocre">Solo</em>
+      <nav className="flex items-center justify-between px-gutter py-4">
+        <Link href={`/${locale}`}>
+          <Wordmark className="text-xl tracking-tight" />
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -49,7 +48,7 @@ export function Nav({ locale, dict }: { locale: string; dict: Dictionary }) {
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="font-mono text-[11px] uppercase tracking-[0.22em] text-creme/70 transition-colors hover:text-or"
+                className="ds-label text-creme/70 transition-colors hover:text-or"
               >
                 {l.label}
               </Link>
@@ -61,7 +60,7 @@ export function Nav({ locale, dict }: { locale: string; dict: Dictionary }) {
           <LanguageToggle locale={locale} />
           <Link
             href={`/${locale}#join`}
-            className="bg-ocre px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-noir transition-colors hover:bg-or"
+            className={buttonVariants({ variant: "solid", size: "sm" })}
           >
             {dict.nav.subscribe}
           </Link>
@@ -84,10 +83,8 @@ export function Nav({ locale, dict }: { locale: string; dict: Dictionary }) {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex flex-col bg-noir md:hidden"
           >
-            <div className="flex items-center justify-between px-[5vw] py-4">
-              <span className="font-display text-xl font-black">
-                John <em className="italic text-ocre">Solo</em>
-              </span>
+            <div className="flex items-center justify-between px-gutter py-4">
+              <Wordmark className="text-xl" />
               <button onClick={() => setOpen(false)} aria-label="Fermer / Close">
                 <X size={26} />
               </button>
@@ -117,7 +114,7 @@ export function Nav({ locale, dict }: { locale: string; dict: Dictionary }) {
                 <Link
                   href={`/${locale}#join`}
                   onClick={() => setOpen(false)}
-                  className="inline-block bg-ocre px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-noir transition-colors hover:bg-or"
+                  className={buttonVariants({ variant: "solid" })}
                 >
                   {dict.nav.subscribe}
                 </Link>

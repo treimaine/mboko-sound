@@ -1,38 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "./reveal";
-import { Badge } from "./ui/badge";
+import { Badge, Card, Pill, Section, SectionHeading, Eyebrow } from "./ui";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { LINKS, RELEASES, SHOWS } from "@/lib/data";
+import { LINKS, RELEASES, SHOWS, getTrack } from "@/lib/data";
 
-function SectionHeader({
-  label,
-  title,
-  titleEm,
-}: {
-  label: string;
-  title: string;
-  titleEm?: string;
-}) {
-  return (
-    <Reveal>
-      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.35em] text-ocre">
-        // {label}
-      </p>
-      <h2 className="mb-12 font-display text-[clamp(2.2rem,5vw,3.8rem)] font-black leading-tight">
-        {title}
-        {titleEm && (
-          <>
-            <br />
-            <em className="italic text-ocre">{titleEm}</em>
-          </>
-        )}
-      </h2>
-    </Reveal>
-  );
-}
-
-export function MusicSection({ dict }: { dict: Dictionary }) {
+export function MusicSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const platforms = [
     { label: "YouTube", href: LINKS.youtube },
     { label: "Spotify", href: LINKS.spotify },
@@ -40,12 +13,14 @@ export function MusicSection({ dict }: { dict: Dictionary }) {
     { label: "Deezer", href: LINKS.deezer },
   ];
   return (
-    <section id="music" className="scroll-mt-20 px-[5vw] py-28">
-      <SectionHeader
-        label={dict.music.label}
-        title={dict.music.title}
-        titleEm={dict.music.titleEm}
-      />
+    <Section id="music">
+      <Reveal>
+        <SectionHeading
+          label={dict.music.label}
+          title={dict.music.title}
+          titleEm={dict.music.titleEm}
+        />
+      </Reveal>
       <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr]">
         <Reveal>
           <div className="relative aspect-video border border-ocre/25 bg-brun/40">
@@ -59,60 +34,88 @@ export function MusicSection({ dict }: { dict: Dictionary }) {
             />
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <span className="self-center font-mono text-[10px] uppercase tracking-[0.2em] text-creme/50">
+            <span className="self-center ds-label text-creme/50">
               {dict.music.listenOn}
             </span>
             {platforms.map((p) => (
-              <a
+              <Pill
                 key={p.label}
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-creme/30 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors hover:border-or hover:text-or"
               >
                 {p.label}
-              </a>
+              </Pill>
             ))}
           </div>
         </Reveal>
         <div className="space-y-5">
-          {RELEASES.map((r, i) => (
-            <Reveal key={r.id} delay={0.1 * i}>
-              <div className="group flex items-baseline justify-between gap-4 border border-ocre/20 bg-brun/25 p-7 transition-colors hover:border-ocre hover:bg-brun/45">
+          {RELEASES.map((r, i) => {
+            const track = getTrack(r.id);
+            const hasPage = track?.published;
+            const inner = (
+              <Card
+                interactive
+                className="group flex items-baseline justify-between gap-4 p-7"
+              >
                 <div>
-                  <h3 className="font-display text-xl font-bold">{r.title}</h3>
-                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-or">
+                  <h3 className="font-display text-xl font-bold">
+                    {r.title}
+                    {hasPage && (
+                      <span className="ml-2 ds-label tracking-wide text-ocre">
+                        · {dict.track.label}
+                      </span>
+                    )}
+                  </h3>
+                  <p className="mt-2 ds-label tracking-wide text-or">
                     {r.type === "album" ? dict.music.album : dict.music.single} · {r.year}
                   </p>
                 </div>
                 <span className="font-mono text-sm text-creme/35">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-              </div>
-            </Reveal>
-          ))}
+              </Card>
+            );
+            return (
+              <Reveal key={r.id} delay={0.1 * i}>
+                {hasPage ? (
+                  <Link href={`/${locale}/musique/${track!.slug}`} className="block">
+                    {inner}
+                  </Link>
+                ) : (
+                  inner
+                )}
+              </Reveal>
+            );
+          })}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
 export function LiveSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const hasUpcoming = SHOWS.some((s) => s.status === "upcoming");
   return (
-    <section id="live" className="scroll-mt-20 bg-brun px-[5vw] py-28">
-      <SectionHeader label={dict.live.label} title={dict.live.title} />
+    <Section id="live" tone="surface">
+      <Reveal>
+        <SectionHeading label={dict.live.label} title={dict.live.title} />
+      </Reveal>
       {!hasUpcoming && (
         <Reveal>
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-5 border border-or/40 bg-noir/30 p-7">
+          <Card
+            variant="outline"
+            className="mb-10 flex flex-wrap items-center justify-between gap-5 p-7"
+          >
             <p className="italic text-creme/85">{dict.live.empty}</p>
-            <Link
+            <Pill
+              variant="gold"
               href={`/${locale}#join`}
-              className="shrink-0 border border-or px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-or transition-colors hover:bg-ocre hover:border-ocre hover:text-noir"
+              className="shrink-0 px-6 py-3"
             >
               {dict.live.notify}
-            </Link>
-          </div>
+            </Pill>
+          </Card>
         </Reveal>
       )}
       <Reveal>
@@ -127,7 +130,7 @@ export function LiveSection({ locale, dict }: { locale: Locale; dict: Dictionary
               </div>
               <div>
                 <div className="font-display text-xl font-bold">{s.venue}</div>
-                <div className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-creme/60">
+                <div className="mt-1.5 ds-label tracking-wide text-creme/60">
                   {s.city}
                 </div>
               </div>
@@ -138,18 +141,20 @@ export function LiveSection({ locale, dict }: { locale: Locale; dict: Dictionary
           ))}
         </div>
       </Reveal>
-    </section>
+    </Section>
   );
 }
 
 export function StorySection({ dict }: { dict: Dictionary }) {
   return (
-    <section id="story" className="scroll-mt-20 px-[5vw] py-28">
-      <SectionHeader
-        label={dict.story.label}
-        title={dict.story.title}
-        titleEm={dict.story.titleEm}
-      />
+    <Section id="story">
+      <Reveal>
+        <SectionHeading
+          label={dict.story.label}
+          title={dict.story.title}
+          titleEm={dict.story.titleEm}
+        />
+      </Reveal>
       <div className="grid items-center gap-16 lg:grid-cols-2">
         <Reveal>
           <div className="relative">
@@ -188,30 +193,27 @@ export function StorySection({ dict }: { dict: Dictionary }) {
           </Reveal>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }
 
 export function BookingSection({ dict }: { dict: Dictionary }) {
   return (
-    <section
-      id="booking"
-      className="scroll-mt-20 bg-[radial-gradient(ellipse_at_50%_0%,rgba(62,31,10,.8),#0D0906_70%)] px-[5vw] py-28 text-center"
-    >
+    <Section id="booking" tone="spotlight" className="text-center">
       <Reveal>
-        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.35em] text-ocre">
-          // {dict.booking.title}
-        </p>
+        <Eyebrow marker className="mb-3">
+          {dict.booking.title}
+        </Eyebrow>
         <p className="mx-auto mb-10 max-w-xl italic leading-relaxed text-creme/85">
           {dict.booking.text}
         </p>
         <a
           href={`mailto:${LINKS.bookingEmail}?subject=Booking%20—%20John%20Solo%20%7C%20Mboko%20Sound`}
-          className="inline-block bg-ocre px-10 py-5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-noir transition-all hover:-translate-y-0.5 hover:bg-or"
+          className="inline-block bg-ocre px-10 py-5 font-mono text-xs font-bold uppercase tracking-label text-noir transition-all ease-brand hover:-translate-y-0.5 hover:bg-or"
         >
           {dict.booking.cta}
         </a>
       </Reveal>
-    </section>
+    </Section>
   );
 }

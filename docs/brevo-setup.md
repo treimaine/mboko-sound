@@ -27,6 +27,20 @@
 4. Action : **Envoyer un email** → sélectionne le template de bienvenue.
 5. Active l'automatisation.
 
+## 3 bis. Séquence de 3 emails (automatisation)
+
+Objectif : transformer un inscrit en acheteur. Dans **Automatisations**, ajoute des étapes « Attendre » entre les envois :
+
+| Quand | Template | But |
+|-------|----------|-----|
+| J+0 (inscription) | `brevo-welcome-email.html` | Souhaiter la bienvenue, faire écouter |
+| J+3 | `brevo-email-2-histoire.html` | Raconter l'histoire de John (créer le lien) |
+| J+7 | `brevo-email-3-cd.html` | Proposer le CD dédicacé (la vente) |
+
+Construction : **Automatisations → ton scénario → Ajouter une étape → « Délai » (3 jours) → « Envoyer un email »**, et répète pour J+7.
+
+> ⚠️ Dans `brevo-email-3-cd.html`, le bouton « Commander » pointe pour l'instant vers `/fr/shop`. Remplace l'URL par ton **Stripe Payment Link** du CD (voir ci-dessous) une fois créé.
+
 ## 4. Recommandé (délivrabilité)
 
 - Dans **Expéditeurs, domaines et IP dédiées → Domaines** : authentifie ton domaine `mbokosound.com` (ajout de 3 enregistrements DNS chez ton registrar). Sans ça, les emails partent en `@gmail.com` via Brevo et finissent plus souvent en spam.

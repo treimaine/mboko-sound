@@ -115,3 +115,63 @@ export const PRODUCTS: {
     status: "soon",
   },
 ];
+
+// --- Pages SEO "paroles" (squelettes) ---
+// Objectif : capter les recherches "paroles <titre> John Solo".
+// Remplir `lyrics` + `story` puis passer `published: true` pour mettre en ligne.
+export type Track = {
+  slug: string;
+  title: string;
+  releaseType: "single" | "album";
+  year: number;
+  /** ID vidéo YouTube (embed) — laisser "" si pas de clip */
+  youtubeId: string;
+  /** Résumé court affiché en tête + meta description */
+  intro: string;
+  /** Le récit du morceau (SEO + lien fan). Vide = section masquée */
+  story: string;
+  /** Paroles, un couplet par entrée. Vide = section masquée */
+  lyrics: string[];
+  /** false = page 404 (pas encore prête / pas indexée) */
+  published: boolean;
+};
+
+export const TRACKS: Track[] = [
+  {
+    slug: "botcho",
+    title: "Bôtcho",
+    releaseType: "single",
+    year: 2026,
+    youtubeId: "pGgBKsvsAE8",
+    intro: "", // TODO: 1-2 phrases sur le morceau
+    story: "", // TODO: d'où vient le titre, l'histoire derrière
+    lyrics: [], // TODO: coller les paroles, un bloc par couplet
+    published: false,
+  },
+  {
+    slug: "amio",
+    title: "Amio",
+    releaseType: "single",
+    year: 2026,
+    youtubeId: "",
+    intro: "",
+    story: "",
+    lyrics: [],
+    published: false,
+  },
+  {
+    slug: "pere",
+    title: "Père",
+    releaseType: "single",
+    year: 2026,
+    youtubeId: "",
+    intro: "",
+    story: "",
+    lyrics: [],
+    published: false,
+  },
+];
+
+export function getTrack(slug: string): Track | undefined {
+  return TRACKS.find((t) => t.slug === slug);
+}

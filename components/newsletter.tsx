@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { Reveal } from "./reveal";
-import { Input } from "./ui/input";
-import { Button } from "./ui/button";
+import { Input, Button, Section, Container } from "./ui";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -29,9 +28,9 @@ export function Newsletter({ dict, locale = "fr" }: { dict: Dictionary; locale?:
   }
 
   return (
-    <section id="join" className="scroll-mt-20 border-y border-ocre/25 px-[5vw] py-24">
+    <Section id="join" tone="bordered" spacing="tight">
       <Reveal>
-        <div className="mx-auto max-w-xl text-center">
+        <Container className="text-center">
           <h2 className="font-display text-3xl font-black md:text-4xl">
             {dict.newsletter.title}
           </h2>
@@ -61,11 +60,11 @@ export function Newsletter({ dict, locale = "fr" }: { dict: Dictionary; locale?:
               {dict.newsletter.error}
             </p>
           )}
-          <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-creme/40">
+          <p className="mt-4 ds-label tracking-wide text-creme/40">
             {dict.newsletter.legal}
           </p>
-        </div>
+        </Container>
       </Reveal>
-    </section>
+    </Section>
   );
 }
