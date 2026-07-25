@@ -37,16 +37,16 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={className}>
-      <Eyebrow marker={marker} className="mb-3">
+    <div className={cn("mb-[clamp(3rem,7vw,7rem)]", className)}>
+      <Eyebrow marker={marker} className="mb-5">
         {label}
       </Eyebrow>
-      <h2 className="ds-heading mb-12">
+      <h2 className="max-w-[13ch] font-display text-[clamp(4rem,11vw,11rem)] uppercase leading-[0.78] tracking-[-0.045em]">
         {title}
         {titleEm && (
           <>
             <br />
-            <em className="italic text-ocre">{titleEm}</em>
+            <span className="poster-outline">{titleEm}</span>
           </>
         )}
       </h2>
@@ -60,8 +60,14 @@ export function Wordmark({
   ...props
 }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
-    <span className={cn("font-display font-black", className)} {...props}>
-      Mboko <em className="italic text-ocre">Sound</em>
+    <span
+      className={cn(
+        "inline-flex items-baseline gap-1 font-display uppercase tracking-[0.02em]",
+        className
+      )}
+      {...props}
+    >
+      Mboko <span className="text-ocre">Sound</span>
     </span>
   );
 }

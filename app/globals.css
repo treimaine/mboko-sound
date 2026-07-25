@@ -11,11 +11,12 @@
 @layer base {
   :root {
     /* — Palette brute (les 7 couleurs de la marque) — */
-    --noir: 13 9 6; /* #0D0906 */
-    --ocre: 200 135 58; /* #C8873A */
-    --or: 212 168 67; /* #D4A843 */
-    --brun: 62 31 10; /* #3E1F0A */
-    --creme: 245 236 215; /* #F5ECD7 */
+    --noir: 5 5 5; /* #050505 */
+    --ocre: 158 51 32; /* #9E3320 — rouge brique terreux */
+    --signal-dark: 138 45 28; /* #8A2D1C */
+    --or: 224 91 45; /* #E05B2D */
+    --brun: 43 20 14; /* #2B140E */
+    --creme: 230 227 224; /* #E6E3E0 */
     --foret: 45 74 45; /* #2D4A2D */
     --terra: 160 82 45; /* #A0522D */
 
@@ -28,17 +29,45 @@
     --line: var(--ocre); /* bordures d'accent */
     --danger: var(--terra); /* erreurs */
 
-    /* — Rythme & mise en page — */
-    --gutter: 5vw; /* marge latérale des sections */
-    --section-y: 7rem; /* respiration verticale des sections */
+    /* — Rythme & mise en page (une seule échelle, réutilisée partout) — */
+    --gutter: clamp(1.25rem, 4vw, 4.5rem);
+    --section-y: clamp(6rem, 10vw, 10rem); /* padding vertical des sections */
+    --section-y-tight: clamp(3.5rem, 7vw, 7rem); /* variante resserrée */
+    --heading-gap: clamp(3rem, 7vw, 7rem); /* espace sous un titre de section */
     --radius: 0px; /* le langage visuel est anguleux */
+
+    /* — Grain & texture d'impression (SOURCE UNIQUE) —
+       Pour changer l'aspect « vieux papier / riso » partout, éditez ici.
+       --grain-strength = intensité du grain global posé sur toute la page.
+       --grain-fine  : grain film fin (page globale)
+       --grain-print : grain d'impression plus gros (bandes, titres, photos)
+       --grain-mottle: marbrure basse fréquence (encrage inégal des aplats) */
+    --grain-strength: 0.16;
+    --grain-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    --grain-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    --grain-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+    /* — Typo « affiche » — condensation horizontale des gros titres poster — */
+    --poster-condense: 0.8;
 
     /* — Transitions — */
     --ease-brand: cubic-bezier(0.21, 0.6, 0.35, 1);
   }
 
   body {
-    @apply bg-noir text-creme font-body antialiased;
+    @apply overflow-x-hidden bg-noir text-creme font-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  body::before {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    content: "";
+    opacity: var(--grain-strength);
+    background-image: var(--grain-fine);
+    mix-blend-mode: overlay;
   }
   ::selection {
     @apply bg-ocre text-noir;
@@ -61,10 +90,164 @@
   }
   /* Titre de section display */
   .ds-heading {
-    @apply font-display text-display-2 font-black leading-tight;
+    @apply font-display text-display-2 font-normal uppercase leading-[0.9];
   }
   /* Anneau de focus cohérent */
   .ds-focus {
     @apply focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-or;
+  }
+
+  .kinetic-rule {
+    @apply h-px origin-left bg-ocre;
+  }
+
+  .kinetic-link {
+    @apply relative inline-flex items-center gap-3 font-display uppercase tracking-[0.02em];
+  }
+
+  .kinetic-link::after {
+    @apply absolute -bottom-1 left-0 h-px w-full origin-left bg-current transition-transform duration-300 ease-brand;
+    content: "";
+  }
+
+  .kinetic-link:hover::after {
+    transform: scaleX(0.35);
+  }
+
+  .poster-section {
+    border-bottom: 1px solid currentColor;
+  }
+
+  .poster-ghost {
+    @apply pointer-events-none absolute -right-[.04em] top-[.08em] z-0 whitespace-nowrap font-display text-[clamp(8rem,28vw,28rem)] uppercase leading-[.72] tracking-[-.06em] opacity-[.045];
+  }
+
+  .poster-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--poster-stroke, rgb(var(--creme)));
+  }
+
+  .poster-section[data-poster-tone="ink"],
+  .poster-section[data-poster-tone="signal"] {
+    --poster-stroke: rgb(var(--creme));
+  }
+
+  .poster-section[data-poster-tone="paper"] {
+    --poster-stroke: rgb(var(--noir));
+  }
+
+  .action-band {
+    clip-path: polygon(0 0, calc(100% - 1.35rem) 0, 100% 50%, calc(100% - 1.35rem) 100%, 0 100%);
+  }
+
+  .poster-row {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .poster-row::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background: rgb(var(--ocre));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 350ms var(--ease-brand);
+  }
+
+  .poster-row:hover::before {
+    transform: scaleX(1);
+  }
+
+  .poster-frame::after {
+    position: absolute;
+    inset: .65rem -.65rem -.65rem .65rem;
+    z-index: -1;
+    border: 1px solid currentColor;
+    content: "";
+    opacity: .45;
+  }
+
+  /* Grain d'impression (riso/sérigraphie) posé sur les bandes rouges —
+     texture le fond ET le texte pour casser l'aplat trop clean. */
+  .band-grain {
+    position: relative;
+  }
+  .band-grain::after {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    content: "";
+    pointer-events: none;
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+    background-image: var(--grain-print);
+    background-size: 220px 220px;
+  }
+  /* Marbrure sombre : variations d'encrage inégal comme sur l'impression. */
+  .band-grain::before {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    content: "";
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    background-image: var(--grain-mottle);
+    background-size: 320px 320px;
+  }
+
+  /* Grain photo « old » — overlay (absolute inset-0) sur toute image duotone/N&B
+     pour casser l'aspect trop propre. Réutilisable sur n'importe quelle photo. */
+  .grain-photo {
+    background-image: var(--grain-print);
+    background-size: 220px 220px;
+  }
+
+  /* Remplissage texte gréné — crème sur fond sombre, noir sur fond papier
+     (piloté par --poster-stroke défini par la tonalité de PosterSection).
+     À combiner avec .poster-condensed pour le style « affiche » du hero. */
+  .poster-grain-text {
+    -webkit-text-stroke: 1.1px var(--poster-stroke, rgb(var(--creme)));
+    background-image:
+      linear-gradient(
+        var(--poster-stroke, rgb(var(--creme))),
+        var(--poster-stroke, rgb(var(--creme)))
+      ),
+      var(--grain-print);
+    background-size: auto, 220px 220px;
+    background-blend-mode: multiply;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Condensation « affiche » réutilisable (largeur pilotée par --poster-condense). */
+  .poster-condensed {
+    display: inline-block;
+    transform: scaleX(var(--poster-condense));
+    transform-origin: left center;
+  }
+
+  section:target .reveal-motion {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: inset(0) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

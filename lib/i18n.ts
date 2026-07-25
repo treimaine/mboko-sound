@@ -18,6 +18,7 @@ export const dictionaries = {
       listen: "Écouter",
       shop: "Entrer dans le shop",
       join: "Rejoindre le mouvement",
+      motion: "Héritage\nen mouvement",
     },
     marquee: [
       "Mboko Sound",
@@ -120,6 +121,7 @@ export const dictionaries = {
       listen: "Listen",
       shop: "Enter the shop",
       join: "Join the movement",
+      motion: "Heritage\nin motion",
     },
     marquee: [
       "Mboko Sound",

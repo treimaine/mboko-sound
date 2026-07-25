@@ -1,16 +1,32 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Libre_Baskerville, Space_Mono } from "next/font/google";
+import {
+  Anton,
+  Barlow_Condensed,
+  Bebas_Neue,
+  Libre_Baskerville,
+  Space_Mono,
+} from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const anton = Anton({
   subsets: ["latin"],
-  weight: ["700", "900"],
+  weight: "400",
+  variable: "--font-anton",
+});
+const barlow = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-barlow",
+});
+const bebas = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bebas",
 });
 const baskerville = Libre_Baskerville({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-baskerville",
 });
@@ -36,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html suppressHydrationWarning>
       <body
-        className={`${playfair.variable} ${baskerville.variable} ${space.variable}`}
+        className={`${anton.variable} ${barlow.variable} ${bebas.variable} ${baskerville.variable} ${space.variable}`}
       >
         {children}
       </body>

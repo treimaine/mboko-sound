@@ -9,17 +9,17 @@ import { cn } from "@/lib/utils";
  * `as`. Pour les liens internes Next, passez le rendu à <Link> autour.
  */
 const pillVariants = cva(
-  "inline-flex items-center justify-center gap-2 ds-label border px-4 py-2.5 transition-colors ds-focus",
+  "inline-flex items-center justify-center gap-2 border font-mono text-[9px] uppercase tracking-[0.22em] transition-all duration-300 ds-focus",
   {
     variants: {
       variant: {
         // contour neutre → accent au survol
-        default: "border-creme/30 text-creme hover:border-or hover:text-or",
+        default: "border-current text-current hover:bg-creme hover:text-noir",
         // contour doré plein au survol (précommande)
-        gold: "border-or text-or hover:bg-ocre hover:text-noir hover:border-ocre",
+        gold: "border-ocre text-ocre hover:bg-ocre hover:text-creme",
       },
       size: {
-        default: "px-4 py-2.5",
+        default: "px-3 py-2",
         block: "w-full py-3 text-center",
       },
     },

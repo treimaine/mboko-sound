@@ -3,20 +3,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 font-mono uppercase tracking-label text-xs transition-all duration-200 ease-brand ds-focus disabled:pointer-events-none disabled:opacity-50",
+  "action-band inline-flex items-center justify-between gap-5 font-display uppercase leading-none tracking-[0.04em] transition-all duration-300 ease-brand ds-focus disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         solid:
-          "bg-ocre text-noir font-bold hover:bg-or hover:-translate-y-0.5",
+          "bg-ocre text-creme hover:bg-creme hover:text-noir",
         ghost:
-          "border border-creme/40 text-creme hover:border-or hover:text-or hover:-translate-y-0.5",
-        link: "text-or underline-offset-4 hover:underline",
+          "border-y border-current text-current hover:bg-current hover:text-noir",
+        link: "px-0 text-current underline-offset-4 hover:text-ocre hover:underline",
       },
       size: {
-        default: "px-8 py-4",
-        sm: "px-5 py-2.5",
-        lg: "px-10 py-5 text-sm",
+        default: "min-h-14 px-7 py-4 text-lg",
+        sm: "min-h-11 px-5 py-3 text-sm",
+        lg: "min-h-20 px-9 py-5 text-2xl",
       },
     },
     defaultVariants: { variant: "solid", size: "default" },

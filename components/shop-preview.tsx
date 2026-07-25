@@ -1,19 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "./reveal";
-import { Badge, Pill, Section, SectionHeading } from "./ui";
-import { cardVariants } from "./ui/card";
-import { pillVariants } from "./ui/pill";
+import {
+  Badge,
+  KineticHeading,
+  PosterSection,
+  actionBandVariants,
+} from "./ui";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { PRODUCTS, LINKS, type ProductCategory } from "@/lib/data";
-
-const CATEGORY_TONES: Record<ProductCategory, string> = {
-  apparel: "from-brun to-noir",
-  music: "from-foret/70 to-noir",
-  experience: "from-terra/50 to-noir",
-};
+import { PRODUCTS } from "@/lib/data";
 
 export function ProductCard({
   product,
@@ -26,90 +23,89 @@ export function ProductCard({
   locale: Locale;
   index?: number;
 }) {
+  const reduce = useReducedMotion();
+
   return (
     <Reveal delay={0.06 * index}>
-      <motion.div
-        whileHover={{ y: -6 }}
-        transition={{ duration: 0.25 }}
-        className={cardVariants({ variant: "solid", className: "group" })}
+      <motion.article
+        whileHover={reduce ? undefined : { y: -10, rotate: (index % 3) - 1 }}
+        className="group relative flex min-h-[25rem] flex-col justify-between overflow-hidden border-b border-creme p-6 last:border-b-0 lg:min-h-[32rem] lg:border-b-0 lg:border-r lg:last:border-r-0"
       >
-        <div
-          className={`relative flex aspect-square items-center justify-center bg-gradient-to-br ${CATEGORY_TONES[product.category]}`}
+        <span
+          aria-hidden="true"
+          className="absolute -left-4 top-1/2 -translate-y-1/2 font-display text-[9rem] uppercase leading-none text-noir/10 md:text-[12rem]"
         >
-          <span className="select-none font-display text-4xl font-black italic text-creme/15 transition-colors group-hover:text-ocre/30">
-            Mboko
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div className="relative z-10 flex items-start justify-between gap-4">
+          <span className="font-mono text-[9px] uppercase tracking-[0.22em]">
+            {dict.shop.categories[product.category]}
           </span>
-          <Badge className="absolute left-4 top-4" variant={product.status === "preorder" ? "gold" : "muted"}>
-            {product.status === "preorder" ? dict.shop.preorder : dict.shop.soon}
+          <Badge className="border-creme text-creme" variant="muted">
+            {dict.shop.soon}
           </Badge>
         </div>
-        <div className="flex items-start justify-between gap-3 p-5">
-          <div>
-            <h3 className="font-display text-base font-bold leading-snug">
-              {product.name[locale]}
-            </h3>
-            <p className="mt-1.5 ds-label tracking-wide text-creme/50">
-              {dict.shop.categories[product.category]}
-            </p>
-          </div>
-          <span className="font-mono text-sm text-or">{product.price}</span>
+        <div className="relative z-10">
+          <h3 className="font-display text-[clamp(3rem,6vw,6rem)] uppercase leading-[0.78] tracking-[-0.035em]">
+            {product.name[locale]}
+          </h3>
+          <p className="mt-5 font-mono text-sm">{product.price}</p>
+          <Link
+            href={`/${locale}#join`}
+            className="mt-6 inline-flex border-b border-creme pb-1 font-display text-xl uppercase"
+          >
+            {dict.shop.notifyMe} →
+          </Link>
         </div>
-        <div className="border-t border-ocre/15 p-4">
-          {product.status === "preorder" ? (
-            <Pill
-              variant="gold"
-              size="block"
-              href={`mailto:${LINKS.bookingEmail}?subject=${encodeURIComponent(
-                `Shop — ${product.name[locale]}`
-              )}`}
-            >
-              {dict.shop.preorder}
-            </Pill>
-          ) : (
-            <Link
-              href={`/${locale}#join`}
-              className={pillVariants({ size: "block" })}
-            >
-              {dict.shop.notifyMe}
-            </Link>
-          )}
-        </div>
-      </motion.div>
+      </motion.article>
     </Reveal>
   );
 }
 
-export function ShopPreview({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function ShopPreview({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+}) {
   const featured = PRODUCTS.slice(0, 3);
+
   return (
-    <Section>
-      <Reveal>
-        <SectionHeading
+    <PosterSection id="shop" tone="signal" ghost="Drop">
+      <Reveal variant="clip">
+        <KineticHeading
+          index="02"
           label={dict.shop.label}
           title={dict.shop.title}
-          titleEm={dict.shop.titleEm}
-          className="[&_h2]:mb-5"
+          accent={dict.shop.titleEm}
         />
-        <p className="max-w-xl italic text-creme/80">{dict.shop.intro}</p>
       </Reveal>
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {featured.map((p, i) => (
-          <ProductCard key={p.id} product={p} dict={dict} locale={locale} index={i} />
+
+      <div className="grid border-y border-creme lg:grid-cols-3">
+        {featured.map((product, index) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            dict={dict}
+            locale={locale}
+            index={index}
+          />
         ))}
       </div>
-      <Reveal delay={0.15}>
-        <div className="mt-12 text-center">
-          <Link
-            href={`/${locale}/shop`}
-            className={pillVariants({
-              variant: "gold",
-              className: "px-9 py-4 transition-all hover:-translate-y-0.5",
-            })}
-          >
-            {dict.shop.viewAll} →
-          </Link>
-        </div>
-      </Reveal>
-    </Section>
+
+      <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+        <p className="max-w-2xl font-editorial text-lg italic">
+          {dict.shop.intro}
+        </p>
+        <Link
+          href={`/${locale}/shop`}
+          className={actionBandVariants({ tone: "ink", width: "auto" })}
+        >
+          <span>{dict.shop.viewAll}</span>
+          <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
+    </PosterSection>
   );
 }

@@ -10,3 +10,13 @@ export { Pill, pillVariants } from "./pill";
 export { Button, buttonVariants } from "./button";
 export { Badge } from "./badge";
 export { Input } from "./input";
+export {
+  ActionBand,
+  IndexLabel,
+  KineticHeading,
+  PosterRow,
+  PosterSection,
+  TickerBand,
+  actionBandVariants,
+  posterSectionVariants,
+} from "./kinetic";

@@ -11,15 +11,17 @@ import { cn } from "@/lib/utils";
 const sectionVariants = cva("px-gutter scroll-mt-20", {
   variants: {
     tone: {
-      default: "",
-      surface: "bg-brun",
-      bordered: "border-y border-ocre/25",
-      spotlight:
-        "bg-[radial-gradient(ellipse_at_50%_0%,rgba(62,31,10,.8),#0D0906_70%)]",
+      default: "bg-noir text-creme",
+      surface: "bg-creme text-noir",
+      bordered: "border-y border-creme/25 bg-noir text-creme",
+      spotlight: "bg-ocre text-creme",
+      ink: "bg-noir text-creme",
+      paper: "bg-creme text-noir",
+      signal: "bg-ocre text-creme",
     },
     spacing: {
       default: "py-section",
-      tight: "py-24",
+      tight: "py-section-tight",
       none: "",
     },
   },

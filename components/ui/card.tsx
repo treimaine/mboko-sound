@@ -9,15 +9,15 @@ import { cn } from "@/lib/utils";
  * - outline : simple contour accentué (bannières)
  * `interactive` active l'état de survol standard (bordure + fond).
  */
-const cardVariants = cva("border transition-colors", {
+const cardVariants = cva("poster-frame relative border transition-all duration-300", {
   variants: {
     variant: {
-      default: "border-ocre/20 bg-brun/25",
-      solid: "border-ocre/20 bg-noir",
-      outline: "border-or/40 bg-noir/30",
+      default: "border-current bg-transparent",
+      solid: "border-creme bg-noir text-creme",
+      outline: "border-current bg-transparent",
     },
     interactive: {
-      true: "hover:border-ocre hover:bg-brun/45",
+      true: "hover:-translate-y-1 hover:bg-ocre hover:text-creme",
       false: "",
     },
   },

@@ -1,82 +1,83 @@
-# Design System — Mboko Sound
+# Design System — Affiche Cinétique
 
-Système UI/UX centralisé. Objectif : **une seule source de vérité**, réutilisée
-automatiquement partout, modifiable en un point.
+Le système visuel Mboko Sound transpose une affiche musicale dans une interface
+utilisable : composition monumentale, information indexée, bandes d'action et
+mouvement contrôlé. La référence vivante est disponible sur `/design`.
 
-Page de référence vivante : **`/design`** (rendue depuis les vrais composants —
-tout changement de token s'y reflète immédiatement).
+## Grammaire
 
-## Les 3 couches
+1. **Masse** — titres Anton très grands, souvent partiellement hors cadre.
+2. **Rupture** — images découpées en panneaux obliques et contrastes francs.
+3. **Signal** — le cuivre-rouge indique une action ou un changement de rythme.
+4. **Index** — les petits libellés mono structurent (`01 / MUSIQUE`).
+5. **Voix** — Libre Baskerville italic est réservée aux récits.
+6. **Mouvement** — entrées par panneaux, wipes horizontaux et ticker continu,
+   avec respect de `prefers-reduced-motion`.
 
-```
-1. TOKENS        app/globals.css (:root)  +  tailwind.config.ts
-2. PRIMITIVES    components/ui/*  (exportées via components/ui/index.ts)
-3. ADOPTION      hero, nav, sections, shop, newsletter, footer…
-```
+## Tokens
 
-### 1. Tokens — `app/globals.css`
+Les tokens vivent dans `app/globals.css` et sont exposés dans
+`tailwind.config.ts`.
 
-Toutes les couleurs, l'échelle typo, le rythme et les transitions vivent dans
-`:root`. Les couleurs sont en **canaux RGB** (`13 9 6`) pour garder les
-modificateurs d'opacité Tailwind (`bg-brun/25`, `text-creme/60`).
-
-| Rôle sémantique | Variable | Palette |
+| Rôle | Token | Usage |
 | --- | --- | --- |
-| fond | `--bg` | `--noir` |
-| surface | `--surface` | `--brun` |
-| texte | `--text` | `--creme` |
-| accent | `--accent` | `--ocre` |
-| accent survol | `--accent-hi` | `--or` |
-| erreur | `--danger` | `--terra` |
+| Ink | `--noir` | fond dominant, bande inverse |
+| Paper | `--creme` | respiration, texte principal |
+| Signal | `--ocre` | CTA, hover de rangée, panneau chromatique |
+| Gutter | `--gutter` | alignement horizontal global |
+| Section rhythm | `--section-y` / `--section-y-tight` | respiration verticale (`py-section`, `py-section-tight`) |
+| Heading gap | `--heading-gap` | espace sous un titre de section (`mb-heading`) |
+| Grain intensité | `--grain-strength` | opacité du grain global posé sur toute la page |
+| Grain textures | `--grain-fine` / `--grain-print` / `--grain-mottle` | sources uniques du bruit (film fin / impression / marbrure) |
+| Condensation | `--poster-condense` | largeur horizontale des gros titres « affiche » |
+| Motion | `--ease-brand` | wipes et déplacement de panneaux |
 
-**Changer l'identité** = éditer une variable. Ex. accent violet :
-`--ocre: 139 92 246;` → boutons, pills, sur-titres, bordures suivent.
+### Texture & grain (source unique)
 
-Rythme : `--gutter` (marge latérale), `--section-y` (respiration verticale),
-exposés en `px-gutter` / `py-section`.
+L'aspect « vieux papier / riso » est piloté **entièrement depuis `:root`** — modifier
+un token le propage partout automatiquement :
 
-### 2. Primitives — `components/ui/`
+- **Intensité globale** : `--grain-strength` (grain fin posé sur toute la page via
+  `body::before`).
+- **Aspect du bruit** : `--grain-fine`, `--grain-print`, `--grain-mottle` (data-URI
+  `feTurbulence`). Changer la `baseFrequency` ici change le grain de tous les
+  consommateurs à la fois.
+- **Consommateurs** (classes utilitaires, aucune valeur codée en dur) :
+  `.grain-photo` (overlay sur images duotone/N&B), `.band-grain` (bandes rouges,
+  fond + texte), `.poster-grain-text` (remplissage de texte gréné, crème sur ink /
+  noir sur paper via `--poster-stroke`), `.poster-condensed` (condensation `scaleX`).
 
-Importez tout depuis `@/components/ui` :
+## Primitives
 
-```tsx
-import { Section, SectionHeading, Card, Pill, Button, Badge, Input } from "@/components/ui";
-```
+Importer depuis `@/components/ui`.
 
-| Composant | Rôle | Variantes clés |
-| --- | --- | --- |
-| `Section` | bloc de page (gutter + rythme + ancre) | `tone` default/surface/bordered/spotlight · `spacing` default/tight/none |
-| `Container` | largeur de lecture centrée | — |
-| `SectionHeading` | sur-titre + titre display | `titleEm`, `marker` |
-| `Eyebrow` | sur-titre mono `// …` | `marker` |
-| `Wordmark` | logo « Mboko Sound » | — |
-| `Card` | conteneur encadré | `variant` default/solid/outline · `interactive` |
-| `Pill` | lien/CTA mono encadré | `variant` default/gold · `size` default/block |
-| `Button` | bouton principal | `variant` solid/ghost/link · `size` sm/default/lg |
-| `Badge` | étiquette statut | `variant` gold/muted |
-| `Input` | champ texte | — |
+| Primitive | Rôle |
+| --- | --- |
+| `PosterSection` | section Ink, Paper ou Signal avec mot fantôme |
+| `KineticHeading` | titre monumental condensé + remplissage gréné (contour optionnel), tone-aware |
+| `IndexLabel` | repère mono numéroté |
+| `ActionBand` | CTA principal traversant terminé par une pointe |
+| `TickerBand` | bande répétée animée |
+| `PosterRow` | release, date ou information en rangée éditoriale |
+| `Card` | cadre secondaire décalé, usage rare |
+| `Pill` | métadonnée ou plateforme, jamais CTA principal |
+| `Badge` | tampon de statut |
+| `Input` | saisie à ligne forte, typographie display |
 
-Classes utilitaires CSS (dans `globals.css`, pour le JSX ponctuel) :
-`ds-eyebrow`, `ds-label`, `ds-heading`, `ds-focus`.
+## Composition d'une page
 
-Pour un **lien interne Next** stylé en pill/bouton, appliquez la fonction
-`variants` sur `<Link>` (évite un `<a>` imbriqué) :
+- Une page commence par une composition, pas par un bloc centré.
+- Chaque section possède une dominante claire : Ink, Paper ou Signal.
+- Un CTA principal utilise `ActionBand`; les pills restent secondaires.
+- Les listes deviennent des `PosterRow`, sans cartes individuelles.
+- Les images éditoriales peuvent être fragmentées, avec un seul alt utile.
+- Une section conserve une seule intention de conversion.
 
-```tsx
-import { pillVariants } from "@/components/ui/pill";
-<Link href="…" className={pillVariants({ variant: "gold" })}>…</Link>
-```
+## Accessibilité et performance
 
-### 3. Adoption
-
-Les sections de la page d'accueil, la nav, le hero, le footer, la newsletter et
-le shop consomment ces primitives — plus aucune chaîne utilitaire dupliquée
-(sur-titres, padding de section, cartes, pills).
-
-## Recettes
-
-- **Nouvelle section** : `<Section tone="surface"><SectionHeading …/> … </Section>`
-- **Changer la marge latérale du site** : `--gutter` dans `globals.css`
-- **Changer la couleur d'accent** : `--ocre` (ou `--accent`) dans `globals.css`
-- **Nouveau composant** : l'ajouter dans `components/ui/`, l'exporter depuis
-  `index.ts`, et le présenter sur `/design`.
+- Conserver un ordre DOM lisible même lorsque les éléments se chevauchent.
+- Le texte décoratif et les répétitions d'image sont `aria-hidden`.
+- Les états focus restent visibles.
+- Les tickers et transitions deviennent statiques avec
+  `prefers-reduced-motion`.
+- Les contenus visuels utilisent `next/image`; les iframes sont chargées en lazy.

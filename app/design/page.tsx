@@ -1,159 +1,112 @@
 import type { Metadata } from "next";
 import {
-  Section,
-  SectionHeading,
-  Eyebrow,
-  Card,
-  Pill,
-  Button,
+  ActionBand,
   Badge,
+  Card,
+  IndexLabel,
   Input,
+  KineticHeading,
+  Pill,
+  PosterRow,
+  PosterSection,
+  TickerBand,
 } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Design System — Mboko Sound",
+  title: "Affiche Cinétique — Mboko Sound",
   robots: { index: false, follow: false },
 };
 
-const PALETTE = [
-  { name: "noir", role: "bg / fond", cls: "bg-noir border border-creme/20" },
-  { name: "brun", role: "surface", cls: "bg-brun" },
-  { name: "ocre", role: "accent", cls: "bg-ocre" },
-  { name: "or", role: "accent-hi", cls: "bg-or" },
-  { name: "creme", role: "text", cls: "bg-creme" },
-  { name: "foret", role: "gradient", cls: "bg-foret" },
-  { name: "terra", role: "danger", cls: "bg-terra" },
+const COLORS = [
+  { name: "Ink", value: "bg-noir text-creme", role: "Fond / masse" },
+  { name: "Paper", value: "bg-creme text-noir", role: "Pause / contraste" },
+  { name: "Signal", value: "bg-ocre text-creme", role: "Action / énergie" },
 ];
-
-const TYPE = [
-  { token: "text-display-1", sample: "Display 1", cls: "font-display font-black text-display-1" },
-  { token: "text-display-2", sample: "Display 2", cls: "font-display font-black text-display-2" },
-  { token: "text-display-3", sample: "Display 3", cls: "font-display font-black text-display-3" },
-  { token: "font-body (italic)", sample: "Corps de texte en italique serif.", cls: "font-body italic text-lg" },
-  { token: "ds-eyebrow", sample: "// Sur-titre", cls: "ds-eyebrow text-ocre" },
-  { token: "ds-label", sample: "Libellé mono", cls: "ds-label" },
-];
-
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="border-t border-ocre/20 pt-8">
-      <Eyebrow marker className="mb-6">
-        {title}
-      </Eyebrow>
-      {children}
-    </div>
-  );
-}
 
 export default function DesignSystemPage() {
   return (
-    <main className="min-h-screen bg-noir text-creme">
-      <Section spacing="tight">
-        <SectionHeading
-          label="Design System"
-          title="Mboko Sound"
-          titleEm="Style Guide"
-        />
+    <main>
+      <PosterSection tone="ink" ghost="System">
+        <KineticHeading index="00" label="Design system" title="Affiche" accent="Cinétique" />
+        <p className="max-w-2xl font-editorial text-xl italic text-creme/75">
+          Une identité éditoriale en mouvement : masses typographiques, ruptures
+          obliques, bandes de signal et informations indexées.
+        </p>
+      </PosterSection>
 
-        <div className="space-y-16">
-          {/* PALETTE */}
-          <Block title="Couleurs / tokens">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
-              {PALETTE.map((c) => (
-                <div key={c.name}>
-                  <div className={`aspect-square w-full ${c.cls}`} />
-                  <p className="mt-2 ds-label">{c.name}</p>
-                  <p className="ds-label text-creme/50">{c.role}</p>
-                </div>
-              ))}
+      <PosterSection tone="paper" spacing="tight">
+        <IndexLabel index="01" className="mb-8">Couleurs</IndexLabel>
+        <div className="grid border border-noir md:grid-cols-3">
+          {COLORS.map((color) => (
+            <div
+              key={color.name}
+              className={`${color.value} flex aspect-[4/3] flex-col justify-between border-b border-noir p-6 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0`}
+            >
+              <span className="font-display text-5xl uppercase">{color.name}</span>
+              <span className="font-mono text-[9px] uppercase tracking-[.22em]">{color.role}</span>
             </div>
-            <p className="mt-4 font-mono text-xs text-creme/50">
-              Définis dans <code>app/globals.css</code> (:root). Modifiez-y une
-              variable → tout le site suit.
-            </p>
-          </Block>
-
-          {/* TYPOGRAPHIE */}
-          <Block title="Typographie">
-            <div className="space-y-5">
-              {TYPE.map((t) => (
-                <div
-                  key={t.token}
-                  className="flex flex-col gap-1 border-b border-creme/10 pb-4 sm:flex-row sm:items-baseline sm:justify-between"
-                >
-                  <span className={t.cls}>{t.sample}</span>
-                  <code className="ds-label text-creme/40">{t.token}</code>
-                </div>
-              ))}
-            </div>
-          </Block>
-
-          {/* BOUTONS */}
-          <Block title="Boutons">
-            <div className="flex flex-wrap items-center gap-4">
-              <Button variant="solid">Solid</Button>
-              <Button variant="ghost">Ghost</Button>
-              <Button variant="link">Link</Button>
-              <Button variant="solid" size="sm">
-                Small
-              </Button>
-              <Button variant="solid" size="lg">
-                Large
-              </Button>
-            </div>
-          </Block>
-
-          {/* PILLS */}
-          <Block title="Pills">
-            <div className="flex flex-wrap items-center gap-3">
-              <Pill href="#">Default</Pill>
-              <Pill href="#" variant="gold">
-                Gold
-              </Pill>
-              <div className="w-48">
-                <Pill href="#" size="block">
-                  Block
-                </Pill>
-              </div>
-            </div>
-          </Block>
-
-          {/* BADGES */}
-          <Block title="Badges">
-            <div className="flex flex-wrap items-center gap-3">
-              <Badge variant="gold">Gold</Badge>
-              <Badge variant="muted">Muted</Badge>
-            </div>
-          </Block>
-
-          {/* CARTES */}
-          <Block title="Cartes">
-            <div className="grid gap-4 sm:grid-cols-3">
-              <Card interactive className="p-6">
-                <h3 className="font-display text-lg font-bold">default</h3>
-                <p className="mt-2 font-mono text-xs text-creme/60">
-                  interactive
-                </p>
-              </Card>
-              <Card variant="solid" className="p-6">
-                <h3 className="font-display text-lg font-bold">solid</h3>
-                <p className="mt-2 font-mono text-xs text-creme/60">bg noir</p>
-              </Card>
-              <Card variant="outline" className="p-6">
-                <h3 className="font-display text-lg font-bold">outline</h3>
-                <p className="mt-2 font-mono text-xs text-creme/60">bannière</p>
-              </Card>
-            </div>
-          </Block>
-
-          {/* CHAMP */}
-          <Block title="Champ de saisie">
-            <div className="max-w-sm">
-              <Input placeholder="email@exemple.com" />
-            </div>
-          </Block>
+          ))}
         </div>
-      </Section>
+      </PosterSection>
+
+      <PosterSection tone="ink" ghost="Type">
+        <IndexLabel index="02" className="mb-8">Typographie</IndexLabel>
+        <h2 className="font-display text-[clamp(6rem,18vw,18rem)] uppercase leading-[.7] tracking-[-.06em]">
+          John Solo
+        </h2>
+        <p className="poster-outline font-display text-[clamp(4rem,13vw,13rem)] uppercase leading-[.75]">
+          Mboko Sound
+        </p>
+        <p className="mt-12 max-w-xl font-editorial text-xl italic">
+          La serif ne porte que la voix, le récit et les respirations.
+        </p>
+      </PosterSection>
+
+      <PosterSection tone="signal" spacing="tight">
+        <IndexLabel index="03" className="mb-8">Actions</IndexLabel>
+        <div className="grid gap-5 md:grid-cols-2">
+          <ActionBand href="#rows" tone="paper" width="full">Écouter Bôtcho</ActionBand>
+          <ActionBand href="#rows" tone="ink" width="full">Rejoindre le mouvement</ActionBand>
+        </div>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Pill href="#rows">YouTube</Pill>
+          <Pill href="#rows">Spotify</Pill>
+          <Badge className="border-creme text-creme">Bientôt</Badge>
+        </div>
+      </PosterSection>
+
+      <PosterSection id="rows" tone="paper">
+        <IndexLabel index="04" className="mb-8">Rangées éditoriales</IndexLabel>
+        <div className="border-t-2 border-noir">
+          <PosterRow index="01" title="Amio" meta="Single · 2026" />
+          <PosterRow index="02" title="Bôtcho" meta="Single · 2026" />
+          <PosterRow index="03" title="Père" meta="Single · 2026" />
+        </div>
+      </PosterSection>
+
+      <PosterSection tone="ink" spacing="tight">
+        <IndexLabel index="05" className="mb-8">Cadres & saisie</IndexLabel>
+        <div className="grid gap-12 md:grid-cols-2">
+          <Card interactive className="p-8">
+            <p className="font-display text-5xl uppercase leading-none">Poster frame</p>
+            <p className="mt-5 font-editorial italic text-creme/70">
+              Pour les compositions secondaires, jamais pour remplacer une bande
+              d’action.
+            </p>
+          </Card>
+          <div>
+            <Input placeholder="Ton email" />
+            <ActionBand href="#top" tone="signal" width="full" className="mt-6">
+              Rejoindre
+            </ActionBand>
+          </div>
+        </div>
+      </PosterSection>
+
+      <TickerBand
+        items={["Héritage", "Authenticité", "Transmission", "Mboko Sound"]}
+        tone="signal"
+      />
     </main>
   );
 }

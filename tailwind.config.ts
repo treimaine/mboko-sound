@@ -17,6 +17,7 @@ const config: Config = {
         // Palette de marque (rétro-compatible avec l'existant)
         noir: withOpacity("--noir"),
         ocre: withOpacity("--ocre"),
+        "signal-dark": withOpacity("--signal-dark"),
         or: withOpacity("--or"),
         brun: withOpacity("--brun"),
         creme: withOpacity("--creme"),
@@ -31,8 +32,10 @@ const config: Config = {
         danger: withOpacity("--danger"),
       },
       fontFamily: {
-        display: ["var(--font-playfair)", "serif"],
-        body: ["var(--font-baskerville)", "serif"],
+        display: ["var(--font-anton)", "sans-serif"],
+        body: ["var(--font-barlow)", "sans-serif"],
+        poster: ["var(--font-bebas)", "sans-serif"],
+        editorial: ["var(--font-baskerville)", "serif"],
         mono: ["var(--font-space)", "monospace"],
       },
       fontSize: {
@@ -51,6 +54,8 @@ const config: Config = {
       spacing: {
         gutter: "var(--gutter)", // px-gutter → marge latérale unifiée
         section: "var(--section-y)", // py-section → rythme vertical unifié
+        "section-tight": "var(--section-y-tight)", // variante resserrée
+        heading: "var(--heading-gap)", // mb-heading → espace sous un titre
       },
       transitionTimingFunction: {
         brand: "var(--ease-brand)",
@@ -60,8 +65,15 @@ const config: Config = {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
+        "signal-pulse": {
+          "0%, 100%": { transform: "scaleX(.35)", opacity: ".45" },
+          "50%": { transform: "scaleX(1)", opacity: "1" },
+        },
       },
-      animation: { marquee: "marquee 30s linear infinite" },
+      animation: {
+        marquee: "marquee 24s linear infinite",
+        "signal-pulse": "signal-pulse 2.8s ease-in-out infinite",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],
